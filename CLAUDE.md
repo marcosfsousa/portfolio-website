@@ -55,7 +55,7 @@ Non-technical SME decision-makers first. Whoever lands on the site reads, in non
 | `/impressum/`, `/datenschutz/` | German |
 | `/karte` | Redirect behind the QR code on Marcos's business cards, to `/` (302) (decided 03.11.2026, recorded 04.11.2026). Target changes only on instruction |
 
-Projects, in this order: ScienceQ, JobScout, the MCP authorization server. ScienceQ and the MCP authorization server are always labelled demos. (03.11.2026)
+Projects, in this order: Lieferanten-Preislisten nach JTL-Wawi, ScienceQ, JobScout, the MCP authorization server. Lieferanten-Preislisten nach JTL-Wawi, ScienceQ and the MCP authorization server are always labelled demos. (03.11.2026; JTL-Wawi project added first, 17.12.2026)
 
 No PDF project overview on the site. The `/portfolio/` cards and project pages replace `portfolio-referenzprojekte-de.pdf`, which was removed. (03.11.2026)
 
