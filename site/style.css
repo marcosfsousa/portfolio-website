@@ -199,6 +199,20 @@ body > header .name { color: var(--ink); font-weight: 600; text-decoration: none
   cursor: pointer;
 }
 
+/* ---- project pages: figures and report excerpts ----------------------- */
+
+figure { margin: 0 0 1.1rem; }
+figure img { display: block; max-width: 100%; height: auto; }
+figcaption { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.5; color: var(--quiet); }
+
+/* A box around a report excerpt. Padding goes on the box, never on its pre. See docs/DECISIONS.md, Report and decision boxes. */
+.report { margin-bottom: 1.1rem; padding: 1.1rem 1.1rem 0 0; border: 1px solid var(--hair); }
+.report.decision { border: 1px dashed var(--quiet); }
+.report pre { white-space: pre-wrap; overflow-wrap: anywhere; border-left: 0; }
+
+/* Each item of the stack line stays whole; the line breaks only between items. */
+.stack span { white-space: nowrap; }
+
 /* ---- mobile: stays last in the file ------------------------------------ */
 
 /* Phone widths. See docs/DECISIONS.md, Mobile. */

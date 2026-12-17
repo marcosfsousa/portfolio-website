@@ -48,9 +48,12 @@ Each entry carries its date and issue. A changed decision is edited in place and
 - The button inverts ink and background. It is the page's one goal, so it is the one filled element on the site.
 - `autocomplete` carries the standard tokens (`given-name`, `family-name`, `organization`, `email`, `tel`); Brevo's embed had `off`.
 
-### Open Graph only on `/ki-check/` (06.11.2026, #40)
+### Open Graph only on pages shared on LinkedIn (06.11.2026, #40; changed 17.12.2026, #44)
 
-- `/ki-check/` is the one page with Open Graph and `twitter:card` tags. It is the link shared on LinkedIn, in the profile's Featured section and in the first comment of the campaign posts, and without `og:image` LinkedIn showed it with no image. No other page is shared that way, so no other page has the tags.
+- Only pages shared on LinkedIn carry Open Graph and `twitter:card` tags. Without `og:image`, LinkedIn shows the link with no image. Until 17.12.2026 `/ki-check/` was the only such page, and the entry was titled „Open Graph only on `/ki-check/`“.
+- `/ki-check/` is the link in the profile's Featured section and in the first comment of the campaign posts.
+- `/portfolio/lieferanten-jtl-wawi/` got the tags in #44, decided by Marcos. Its image, `lieferanten-jtl-wawi-og.png` (1200×627), was supplied by Marcos and is committed unchanged. It is not a screenshot of the page: it shows the before and after of article 3390-06. It must be replaced if those values or the caption change, and the page re-scraped in Post Inspector as below.
+- Any other page gets the tags only on Marcos's decision, with its own entry here.
 - The tags make visitors' browsers request nothing. Only LinkedIn's crawler fetches the image, from our own domain, so the Datenschutzerklärung and the no-external-resources rule are untouched (CLAUDE.md, Footprint).
 - The image, `site/ki-check/ki-check-og.png` (1200×627), is a screenshot of the top of the page in the dark colour scheme: name, headline and first paragraph, no form. Supplied by Marcos and committed unchanged.
 - Because it is a screenshot, it must be replaced whenever the name, the headline or the first paragraph of `/ki-check/` changes. Otherwise LinkedIn shows text the page no longer has. Retake it in the same colour scheme and at the same size.
@@ -63,6 +66,18 @@ Each entry carries its date and issue. A changed decision is edited in place and
 - `.card h2` resets `main h2`'s top margin, because the card's own top padding already separates it from the card above. `.card h2` outranks `main h2` on specificity.
 - Only `/portfolio/` uses cards (changed 06.11.2026, #37). The homepage „Projekte“ section reused the class from 04.11.2026 (#22) and now holds one line linking to `/portfolio/`, so the project texts exist only there.
 - Removed with the homepage cards (06.11.2026, #37): `.card h3`, the homepage card title, and `.col > .card:first-child`, which dropped the first card's top padding to line its title up with the „Projekte“ label.
+
+### Report and decision boxes (17.12.2026, #42)
+
+- `/portfolio/lieferanten-jtl-wawi/` quotes three excerpts of a report verbatim. Each is a `pre` inside a `div.report`, so it reads as an excerpt from a document and not as page text. Asked for in Marcos's draft.
+- The Markdown headings inside an excerpt (`## …`, `### …`) are plain text in the `pre`. They do not enter the page outline. The label above each box is a bold paragraph, not a heading, for the same reason.
+- The box comes from the wrapper, not the `pre`. This keeps both rules under Padding collisions: no `pre` carries a class, and no rule that sets padding or margin targets `pre` except `pre`'s own. So the `pre` keeps its own indent inside the box, and its own bottom margin is the box's bottom space. That is why `.report` has no bottom or left padding: the `pre`'s 1.1rem left padding matches the box's 1.1rem on the right.
+- Inside a box, `.report pre` drops the `pre`'s left hairline (`border-left: 0`), so the box has no second line inside it. That rule sets a border, not padding or margin, so Padding collisions still holds (17.12.2026, asked for by Marcos).
+- The two report excerpts share a 1px `--hair` border. The decision excerpt is a record from the log, not part of the report, so it gets a dashed 1px `--quiet` border (`.report.decision`). There is no background under either, in keeping with `pre` and `blockquote`.
+- Inside a box, the `pre` wraps (`pre-wrap`, `overflow-wrap: anywhere`) instead of scrolling, unlike `pre` elsewhere. With scrolling, most of the second report excerpt sat out of view at 1280px. The excerpt is the point of the section, so it must read without scrolling. The rule sets no padding or margin, so Padding collisions still holds. Rendered in headless Chrome at 1280px and, in a 390px iframe, at phone width: no line leaves the box.
+- Figures on the same page: `figure` drops the browser's 40px side margin so the image takes the reading column's width. `figcaption` uses the footer's size and the `--quiet` colour. `ablauf.svg` has a light background of its own and keeps it in the dark scheme (left as it is by Marcos).
+- The before-and-after image links to its own file, because on a phone it is too small to read (asked for by Marcos).
+- The stack line is `p.stack` with one `span` per item, and `.stack span` is `nowrap`. Without it, at 390px the line broke inside „gpt-oss-20b“ and „JTL-Wawi“, at their hyphens. Each „·“ sits inside the span before it, so a line ends with a separator and never starts with one.
 
 ### Homepage sections (04.11.2026, #22)
 
