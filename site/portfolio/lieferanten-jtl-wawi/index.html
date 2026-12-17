@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lieferanten-Preislisten nach JTL-Wawi (Demo) — Marcos Sousa</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="/">Marcos Sousa</a>
+    <nav lang="de" aria-label="Hauptnavigation">
+      <a href="/">Start</a> · <a href="/portfolio/">Portfolio</a> · <a href="/writing/">Artikel</a> · <a href="/#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Lieferanten-Preislisten nach JTL-Wawi (Demo)</h1>
+
+    <p><strong>Ein Referenzprojekt: Preislisten automatisch prüfen und für den Import vorbereiten. Ein Mensch behält die Entscheidungen.</strong></p>
+
+    <p>Viele Händler bekommen Preislisten von ihren Lieferanten als Excel-Datei. Jede Datei ist anders aufgebaut: andere Spaltennamen, andere Preiseinheiten, andere Schreibweisen. Wer die Daten in JTL-Wawi übernehmen will, kopiert oft von Hand oder baut für jeden Lieferanten eine eigene Importvorlage. Dabei passieren leicht Fehler, die man erst später bemerkt.</p>
+
+    <p>Ein Beispiel: Excel speichert eine GTIN gern als Zahl. Dann fehlt die führende Null, und die GTIN stimmt nicht mehr.</p>
+
+    <p>Für dieses Projekt habe ich ein Programm gebaut, das eine Preisliste liest, jeden Wert prüft und daraus eine Datei für JTL-Ameise erstellt. Jeder Schritt wird protokolliert.</p>
+
+    <p class="stack"><span>Python ·</span> <span>SQLite ·</span> <span>Sprachmodell (gpt-oss-20b über Groq) ·</span> <span>JTL-Ameise ·</span> <span>JTL-Wawi</span></p>
+
+    <h2>Was das Projekt zeigt</h2>
+    <ul>
+      <li><strong>Ein echter Import in JTL-Wawi.</strong> Eine echte Hersteller-Preisliste mit rund 30.900 Artikeln wurde zweimal in eine Test-JTL-Wawi importiert, mit der Datei aus diesem Programm.</li>
+      <li><strong>Eine zweite echte Preisliste mit 57 Spalten.</strong> Die KI schlägt die Zuordnung vor, ein Mensch bestätigt sie.</li>
+      <li><strong>Ein Mensch entscheidet über unsichere Werte.</strong> In der Testpreisliste hat eine Regel 5 GTINs repariert. Diese Zeilen warten, bis ein Mensch sie annimmt oder ablehnt.</li>
+      <li><strong>Eine Spur, der Sie folgen können.</strong> Der Herkunftsbericht auf dieser Seite entsteht nur aus dem Protokoll.</li>
+    </ul>
+
+    <h2>Was es nicht zeigt</h2>
+    <ul>
+      <li><strong>Rückgängig machen.</strong> Jeder Lauf ist gekennzeichnet, aber es gibt keinen Befehl, der einen Lauf zurücknimmt.</li>
+      <li><strong>Den Preis, den Sie am Ende zahlen.</strong> Der Netto-EK ist der Preis aus der Preisliste, zum Beispiel der Listenpreis, ohne Zuschläge.</li>
+      <li><strong>Immer denselben KI-Vorschlag.</strong> Ein Vorschlag ist eine Stichprobe. Ein neuer Vorschlag kann anders ausfallen. Darum bestätigt ein Mensch.</li>
+      <li><strong>Wie gut es mit Ihren Daten funktioniert.</strong> Die Messung deckt nur die Fehler ab, die ich in die Testpreisliste eingebaut habe.</li>
+    </ul>
+
+    <h2>Vorher und nachher</h2>
+    <figure>
+      <a href="vorher-nachher.webp"><img src="vorher-nachher.webp" width="1600" height="1226" alt="Links eine Zeile aus der Excel-Preisliste eines Testlieferanten, rechts derselbe Artikel 3390-06 in JTL-Wawi. Die GTIN hat ihre führende Null wieder."></a>
+      <figcaption><em>Links die Zeile aus der Excel-Preisliste, rechts derselbe Artikel in einer Test-JTL-Wawi. Die führende Null der GTIN ist wieder da. Alle gezeigten Werte stammen aus einer erfundenen Testpreisliste.</em></figcaption>
+    </figure>
+
+    <h2>So läuft es ab</h2>
+    <figure>
+      <img src="ablauf.svg" width="1080" height="1350" alt="Ablauf in neun Schritten von der Excel-Preisliste bis zum Import in JTL-Wawi. In Schritt 5 und 7 entscheidet ein Mensch.">
+    </figure>
+
+    <p>Die KI sieht nur die Spaltenköpfe der Preisliste, keine Werte. Sie schlägt vor, welche Spalte zu welchem Feld gehört, zum Beispiel „Preis“ zum Einkaufspreis.</p>
+
+    <p>Danach bewertet das Programm jeden Vorschlag an allen Werten der Spalte. Diese <strong>Konfidenz</strong> ist eine Bewertung, keine Prüfung: Sie lehnt nichts ab. Bei einer echten Hersteller-Preisliste waren 5 von 12 Vorschlägen mit der höchsten Bewertung falsch. Deshalb bestätigt ein Mensch die Zuordnung, einmal je Lieferant. Diese Bestätigung ist die Sicherung, nicht die Konfidenz.</p>
+
+    <p>Dann werden die Werte geprüft. Fehlerhafte Zeilen werden abgelehnt. Unsichere Werte warten, bis ein Mensch entscheidet. Erst danach entsteht die Datei für JTL-Ameise. Den Import in JTL-Wawi startet ein Mensch von Hand.</p>
+
+    <h2>Woher kommt dieser Preis?</h2>
+
+    <p>Aus dem Protokoll erstellt das Programm einen Herkunftsbericht auf Deutsch. Er zeigt für einen Artikel, was jeder Lauf getan hat und woher ein Wert kommt. Hier am Beispiel des Einkaufspreises von Artikel 3390-06. Der Bericht hat für jeden Lauf einen eigenen Abschnitt, darum steht dieselbe Überschrift zweimal da.</p>
+
+    <p><strong>Lauf 1: Zeile zurückgehalten</strong></p>
+    <div class="report">
+<pre>## Netto-EK von Artikel 3390-06
+
+- Lauf 20261216-143032-51e6 hat die Zeile des Artikels zur Werteprüfung zurückgehalten (reparierte GTIN). Sie wurde nicht gespeichert und nicht exportiert.</pre>
+    </div>
+
+    <p><strong>Entscheidung</strong></p>
+    <div class="report decision">
+<pre>## Gespeicherte Entscheidung (aus dem Protokoll)
+
+- Artikel: 3390-06
+- Zelle: Preisliste!D7 (Spalte EAN)
+- Gelesene Zahl: 284989092656
+- Reparierte GTIN: 0284989092656
+- Entscheidung: angenommen
+- Von: Marcos
+- Am: 16.12.2026, 14:33 UTC</pre>
+    </div>
+
+    <p><strong>Lauf 2: Artikel übernommen</strong></p>
+    <div class="report">
+<pre>## Netto-EK von Artikel 3390-06
+
+- Lauf 20261216-143401-f529 hat den Artikel übernommen und in die Ameise-Datei geschrieben.
+- Wert: 86,61
+- Herkunft: Datei B-Preisliste-seed13.xlsx, Blatt Preisliste, Zelle G7
+- SHA-256 dieser Datei: cdea90301b2f9d9a70135840c3f2bfe937504c861cfaf32925e4b2f7c05a1866
+- Gelesene Zellen: Preis G7 = 86,61 (Zahlenzelle), Preiseinheit H7 = 1 (Zahlenzelle)
+- Art des Werts: durch eine Regel abgeleitet
+- Geschrieben von Lauf 20261216-143401-f529: erstmals gespeichert
+- Welche Regel den Wert berechnet hat und in welchem Programmstand, ist nicht protokolliert: Regeln tragen keine Kennung, und ein Lauf speichert keinen Commit.
+- In der Ameise-Datei steht der Wert in der Spalte Netto-EK; seine Schreibweise dort legt das Exportprogramm fest und ist nicht protokolliert.
+
+### Zuordnung
+
+- Preis aus Spalte „Preis“ (G), Preiseinheit aus Spalte „Preismenge“ (H)
+- Zuordnung: Version 1, bestätigt von Marcos am 16.12.2026, 14:29 UTC
+- Vorgeschlagen vom Sprachmodell openai/gpt-oss-20b (Prompt column-mapping/1) in Batch 20261216-142251-fe4a
+  - „Preis“ → net_purchase_price, Konfidenz 96,5 %; von Marcos übernommen
+  - „Preismenge“ → net_purchase_price.per, Konfidenz 100,0 %; von Marcos übernommen
+- Konfidenz ist der Anteil der Zellen einer Spalte, die die Prüfung des Zielfelds bestehen. Die Selbsteinschätzung des Sprachmodells fließt nicht ein.
+- Bestätigt in Batch 20261216-142916-c357</pre>
+    </div>
+
+    <p>Der Bericht sagt auch, was er nicht weiß: zum Beispiel, welche Regel den Wert berechnet hat.</p>
+
+    <h2>Ihre Preislisten</h2>
+
+    <p>Pflegen Sie Lieferantendaten regelmäßig von Hand in JTL-Wawi ein? Schreiben Sie mir, welche Dateien Sie bekommen: <a href="mailto:marcos@marcossousa.de">marcos@marcossousa.de</a></p>
+
+    <section lang="en">
+      <h2>In English</h2>
+
+      <p><strong>Supplier price lists to JTL-Wawi, with an audit trail.</strong> A Python pipeline that reads supplier price lists in mixed formats, validates every field and writes a CSV that JTL-Ameise imports into JTL-Wawi. An LLM proposes the column mapping from the headers only. A person confirms it, and decides values a rule could only repair with doubt. Every step is logged, and a report in German traces a value back to its file, sheet and cell.</p>
+
+      <p>Code, design decisions and a walkthrough with its limits: <a href="https://github.com/marcosfsousa/stammdaten-pipeline">github.com/marcosfsousa/stammdaten-pipeline</a>. Start with <code>docs/demo.md</code>.</p>
+    </section>
+  </main>
+
+  <footer lang="de">
+    <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutzerklärung</a>
+  </footer>
+</body>
+</html>

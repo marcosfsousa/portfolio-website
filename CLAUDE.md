@@ -40,6 +40,7 @@ Non-technical SME decision-makers first. Whoever lands on the site reads, in non
 
 - German: homepage, `/portfolio/` cards, campaign pages, Impressum, Datenschutzerklärung, and the navigation on every page.
 - English: `/portfolio/<slug>/` pages and `/writing/`.
+- Exception: a project page for SME visitors may be German, with an English section marked `lang="en"`. (17.12.2026)
 - Links in the page content from a German page to an English page are marked „(englisch)“. Navigation entries are not marked. (03.11.2026)
 - Every page sets its own `<html lang>`.
 
@@ -49,7 +50,7 @@ Non-technical SME decision-makers first. Whoever lands on the site reads, in non
 | -- | -- |
 | `/` | Homepage, see below |
 | `/portfolio/` | One short card per project, each with one German line on what it means for a business |
-| `/portfolio/<slug>/` | Project page, English: one-line stack, then "What this project shows" (the key technical decisions), then the detail, under a heading of its own (03.11.2026) |
+| `/portfolio/<slug>/` | Project page, English (or German, see Language; 17.12.2026): one-line stack, then "What this project shows" (the key technical decisions), then the detail, under a heading of its own (03.11.2026) |
 | `/writing/` | Articles, English |
 | `/impressum/`, `/datenschutz/` | German |
 | `/karte` | Redirect behind the QR code on Marcos's business cards, to `/` (302) (decided 03.11.2026, recorded 04.11.2026). Target changes only on instruction |
