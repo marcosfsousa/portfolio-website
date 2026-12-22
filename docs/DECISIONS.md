@@ -160,3 +160,18 @@ At 390px the measure is about 39 characters, below the comfortable minimum of ab
 ### `blockquote` drops its indent and hairline (#15)
 
 At 390px the reading column is 342px and the measure is already about 39 characters. A 1.1rem indent takes it to about 37, and trimming the indent instead of removing it buys back well under one character. Colour and paragraph rhythm carry the quotation on a phone. `pre` keeps its indent: its lines scroll rather than wrap, so measure does not constrain it.
+
+## Search engines
+
+### Canonicals and sitemap (22.12.2026, #46)
+
+- Every indexable page has a self-referencing canonical, so the page itself names its address. Netlify already sends a canonical header on `marcossousa.netlify.app`, but none on marcossousa.de.
+- Article URLs are `/writing/<slug>/`, from a folder with an `index.html`, not from the host stripping `.html`: dev.to's `canonical_url` points at them, so they must not depend on the host's configuration (moved here from `site/writing/index.html` 22.12.2026).
+- `sitemap.xml` has no `lastmod`. It would need maintaining by hand, and a wrong date is worse than none.
+
+### JSON-LD (22.12.2026, #47)
+
+- The homepage describes the person and the business, the article is a `BlogPosting`.
+- The street address and VAT ID are left out. They appear only on `noindex` pages and in the `noindex` checklist PDF, and JSON-LD would put them on an indexed page.
+- The business is an `Organization`, not a `LocalBusiness`, which suggests premises that customers visit.
+- There is no `datePublished`. The article shows no publication date, and adding one would be a visible change.
