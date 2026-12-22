@@ -165,12 +165,12 @@ At 390px the reading column is 342px and the measure is already about 39 charact
 
 ### Canonicals and sitemap (22.12.2026, #46)
 
-- Every indexable page has a self-referencing canonical, because `marcossousa.netlify.app` serves the same pages with status 200 and no `noindex`. The canonicals point both copies to `https://marcossousa.de`.
+- Every indexable page has a self-referencing canonical, so the page itself names its address. Netlify already sends a canonical header on `marcossousa.netlify.app`, but none on marcossousa.de.
 - `sitemap.xml` has no `lastmod`. It would need maintaining by hand, and a wrong date is worse than none.
 
 ### JSON-LD (22.12.2026, #47)
 
 - The homepage describes the person and the business, the article is a `BlogPosting`.
-- The street address and VAT ID are left out. They appear only in the Impressum, which is `noindex`, and JSON-LD would put them on an indexed page.
+- The street address and VAT ID are left out. They appear only on `noindex` pages and in the `noindex` checklist PDF, and JSON-LD would put them on an indexed page.
 - The business is an `Organization`, not a `LocalBusiness`, which suggests premises that customers visit.
 - There is no `datePublished`. The article shows no publication date, and adding one would be a visible change.
