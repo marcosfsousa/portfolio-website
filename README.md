@@ -41,7 +41,7 @@ To view the site locally, you need Python 3. Run this in the repo folder:
 python -m http.server 8000 --directory site
 ```
 
-Then open http://localhost:8000. Redirects such as `/karte` only work on Netlify.
+Then open http://localhost:8000. On macOS or Linux, the command may be `python3`. Redirects such as `/karte` only work on Netlify. The form on `/ki-check/` is live even in the local copy, so please do not submit it.
 
 ## Contact
 
