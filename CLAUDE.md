@@ -73,7 +73,7 @@ Campaign pages (e.g. `/ki-check/`) are standalone: no main navigation, one goal,
 - A change to the header or footer is made on every page in the same change.
 - Every indexable page has a meta description in its own language, a self-referencing canonical and an entry in `site/sitemap.xml`. `noindex` pages get neither a canonical nor a sitemap entry, and are not blocked in `robots.txt`, or crawlers cannot see the `noindex`. (22.12.2026)
 - Before every push: check all pages for header, footer, both legal links, `lang`, and „(englisch)“ markers.
-- After every production deploy: check the served HTML of every page on marcossousa.de. It contains no `<script>` tags and nothing injected by Netlify. Checking the repo is not enough. (03.11.2026)
+- After every production deploy: check the served HTML of every page on marcossousa.de. Checking the repo is not enough. It contains no `<script>` tags except `application/ld+json` data blocks, which state only facts shown on the site, plus `addressCountry` and `sameAs` profile links, and nothing injected by Netlify. (03.11.2026; changed 22.12.2026)
 
 ## Text
 
