@@ -160,3 +160,10 @@ At 390px the measure is about 39 characters, below the comfortable minimum of ab
 ### `blockquote` drops its indent and hairline (#15)
 
 At 390px the reading column is 342px and the measure is already about 39 characters. A 1.1rem indent takes it to about 37, and trimming the indent instead of removing it buys back well under one character. Colour and paragraph rhythm carry the quotation on a phone. `pre` keeps its indent: its lines scroll rather than wrap, so measure does not constrain it.
+
+## Search engines
+
+### Canonicals and sitemap (22.12.2026, #46)
+
+- Every indexable page has a self-referencing canonical, because `marcossousa.netlify.app` serves the same pages with status 200 and no `noindex`. The canonicals point both copies to `https://marcossousa.de`.
+- `sitemap.xml` has no `lastmod`. It would need maintaining by hand, and a wrong date is worse than none.
