@@ -166,6 +166,7 @@ At 390px the reading column is 342px and the measure is already about 39 charact
 ### Canonicals and sitemap (22.12.2026, #46)
 
 - Every indexable page has a self-referencing canonical, so the page itself names its address. Netlify already sends a canonical header on `marcossousa.netlify.app`, but none on marcossousa.de.
+- Article URLs are `/writing/<slug>/`, from a folder with an `index.html`, not from the host stripping `.html`: dev.to's `canonical_url` points at them, so they must not depend on the host's configuration (moved here from `site/writing/index.html` 22.12.2026).
 - `sitemap.xml` has no `lastmod`. It would need maintaining by hand, and a wrong date is worse than none.
 
 ### JSON-LD (22.12.2026, #47)
